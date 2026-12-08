@@ -71,8 +71,8 @@ h1 { margin: 0 0 20px; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.18; l
   display: inline-block; text-decoration: none; font-weight: 700;
   padding: 13px 24px; border-radius: 10px;
 }
-.button.primary { background: var(--accent); color: #fff; }
-.button.primary:hover { background: #8d7ef5; }
+.button.primary { background: #6a59e6; color: #fff; }
+.button.primary:hover { background: #5b4ad6; }
 
 /* sections */
 .block { padding: 72px 0; border-top: 1px solid var(--line); }
