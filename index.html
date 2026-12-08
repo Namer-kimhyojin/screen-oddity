@@ -1,25 +1,18 @@
 <!DOCTYPE html>
-<html lang="ko" data-lang="ko">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Screen Oddity — 자리를 비운 사이, 화면이 망가집니다</title>
 <meta name="description" content="Screen Oddity는 자리를 비운 사이 지금 보던 화면 위에 녹아내림, 공 충돌, 물에 잠김, 눈 쌓임, 픽셀 캐릭터 같은 효과를 실시간으로 그리는 Windows 화면보호기입니다.">
-<meta property="og:title" content="Screen Oddity — Windows 화면보호기">
-<meta property="og:description" content="자리를 비운 사이, 지금 보던 화면이 실시간으로 망가집니다.">
+<meta property="og:title" content="Screen Oddity">
+<meta property="og:description" content="Screen Oddity는 자리를 비운 사이 지금 보던 화면 위에 녹아내림, 공 충돌, 물에 잠김, 눈 쌓임, 픽셀 캐릭터 같은 효과를 실시간으로 그리는 Windows 화면보호기입니다.">
 <meta property="og:image" content="https://namer-kimhyojin.github.io/screen-oddity/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="style.css">
-<script>
-  (function () {
-    var saved = localStorage.getItem('lang');
-    var lang = saved || ((navigator.language || 'ko').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
-    document.documentElement.dataset.lang = lang;
-    document.documentElement.lang = lang;
-  })();
-</script>
+<script src="i18n.js"></script>
 </head>
 <body>
 
@@ -29,12 +22,20 @@
     <span>Screen Oddity</span>
   </a>
   <nav>
-    <a href="#effects"><span class="ko">효과</span><span class="en">Effects</span></a>
-    <a href="#how"><span class="ko">사용법</span><span class="en">How it works</span></a>
-    <a href="#price"><span class="ko">가격</span><span class="en">Price</span></a>
-    <button class="lang" type="button" aria-label="Language">
-      <span class="ko">English</span><span class="en">한국어</span>
-    </button>
+    <a href="#effects"><span data-t="nav_effects">효과</span></a>
+    <a href="#how"><span data-t="nav_how">사용법</span></a>
+    <a href="#price"><span data-t="nav_price">가격</span></a>
+    <select class="lang" aria-label="Language">
+      <option value="ko">한국어</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="zh-Hans">简体中文</option>
+      <option value="zh-Hant">繁體中文</option>
+      <option value="es">Español</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="pt-BR">Português (Brasil)</option>
+    </select>
   </nav>
 </header>
 
@@ -42,151 +43,121 @@
 
   <section class="hero">
     <div class="hero-text">
-      <p class="kicker"><span class="ko">Windows 화면보호기</span><span class="en">A screensaver for Windows</span></p>
-      <h1>
-        <span class="ko">자리를 비운 사이,<br>화면이 망가집니다</span>
-        <span class="en">Step away,<br>and your screen falls apart</span>
-      </h1>
-      <p class="lead">
-        <span class="ko">지금 보던 화면을 그대로 가져와 그 위에서 녹이고, 깨뜨리고, 물에 잠기게 합니다. 돌아와 마우스를 움직이면 아무 일 없었던 것처럼 원래대로 돌아옵니다.</span>
-        <span class="en">It takes the screen you were just looking at and melts it, cracks it, floods it. Move the mouse when you're back and it's as if nothing happened.</span>
-      </p>
+      <p class="kicker" data-t="kicker">Windows 화면보호기</p>
+      <h1 data-t="h1" data-html>자리를 비운 사이,<br>화면이 망가집니다</h1>
+      <p class="lead" data-t="lead">지금 보던 화면을 그대로 가져와 그 위에서 녹이고, 깨뜨리고, 물에 잠기게 합니다. 돌아와 마우스를 움직이면 아무 일 없었던 것처럼 원래대로 돌아옵니다.</p>
       <div class="cta">
-        <a class="button primary" href="https://apps.microsoft.com/detail/9NXHNC1T0S8J" rel="noopener">
-          <span class="ko">Microsoft Store에서 받기</span><span class="en">Get it from Microsoft Store</span>
-        </a>
-        <span class="note"><span class="ko">7일 무료 체험 · Windows 10/11</span><span class="en">7-day free trial · Windows 10/11</span></span>
+        <a class="button primary" href="https://apps.microsoft.com/detail/9NXHNC1T0S8J" rel="noopener" data-t="cta">Microsoft Store에서 받기</a>
+        <span class="note" data-t="note">7일 무료 체험 · Windows 10/11</span>
       </div>
     </div>
     <figure class="hero-shot">
-      <img src="img/melt.webp" width="1280" height="720" alt="화면 녹아내림 효과: 빗방울이 지나간 자리가 녹아 흐르는 바탕화면">
+      <img src="img/melt.webp" width="1280" height="720" alt="화면 녹아내림" data-fx-alt="0">
     </figure>
   </section>
 
   <section id="effects" class="block">
-    <h2><span class="ko">13가지 효과, 매번 새로운 연출</span><span class="en">13 effects, staged fresh every time</span></h2>
-    <p class="sub"><span class="ko">효과음도 그때그때 합성됩니다. 하나를 고르거나 무작위로 돌려 보세요.</span><span class="en">Sound is synthesized on the spot. Pick one, or let it choose at random.</span></p>
+    <h2 data-t="effects_h">13가지 효과, 매번 새로운 연출</h2>
+    <p class="sub" data-t="effects_sub">효과음도 그때그때 합성됩니다. 하나를 고르거나 무작위로 돌려 보세요.</p>
 
     <div class="gallery">
       <figure>
-        <img src="img/melt.webp" loading="lazy" width="1280" height="720" alt="">
-        <figcaption><b><span class="ko">화면 녹아내림</span><span class="en">Screen Melt</span></b>
-          <span class="ko">빗방울이 지나간 자리만 물감처럼 녹아 흘러내립니다.</span><span class="en">Only the paths the raindrops take melt and run like wet paint.</span></figcaption>
+        <img src="img/melt.webp" loading="lazy" width="1280" height="720" alt="" data-fx-alt="0">
+        <figcaption><b data-fx="0">화면 녹아내림</b> <span data-note="0">빗방울이 흘러내리며 화면을 물감처럼 녹입니다</span></figcaption>
       </figure>
       <figure>
-        <img src="img/impact.webp" loading="lazy" width="1280" height="720" alt="">
-        <figcaption><b><span class="ko">공 충돌</span><span class="en">Ball Impact</span></b>
-          <span class="ko">공이 화면을 깨뜨리고, 깨진 LCD처럼 지직거리다 꺼집니다.</span><span class="en">A ball cracks the screen, which glitches like a broken LCD and dies.</span></figcaption>
+        <img src="img/impact.webp" loading="lazy" width="1280" height="720" alt="" data-fx-alt="1">
+        <figcaption><b data-fx="1">공 충돌</b> <span data-note="1">공이 화면을 깨뜨리고, 화면이 지직거리다 꺼집니다</span></figcaption>
       </figure>
       <figure>
-        <img src="img/ghost.webp" loading="lazy" width="1280" height="720" alt="">
-        <figcaption><b><span class="ko">유령 출몰</span><span class="en">Ghost</span></b>
-          <span class="ko">화면을 찢고 무언가가 튀어나옵니다.</span><span class="en">Something tears the screen open and lunges out.</span></figcaption>
+        <img src="img/ghost.webp" loading="lazy" width="1280" height="720" alt="" data-fx-alt="2">
+        <figcaption><b data-fx="2">유령 출몰</b> <span data-note="2">화면을 찢고 무언가가 튀어나옵니다</span></figcaption>
       </figure>
       <figure>
-        <img src="img/flood.webp" loading="lazy" width="1280" height="720" alt="">
-        <figcaption><b><span class="ko">물에 잠김</span><span class="en">Flooded</span></b>
-          <span class="ko">물이 차올라 데스크톱이 잠기고, 빠지면 유리에 물방울이 남습니다.</span><span class="en">Water rises over the desktop, then drains and leaves the glass wet.</span></figcaption>
+        <img src="img/flood.webp" loading="lazy" width="1280" height="720" alt="" data-fx-alt="3">
+        <figcaption><b data-fx="3">물에 잠김</b> <span data-note="3">물이 차올라 화면이 잠기고, 빠진 뒤엔 유리에 물방울이 남습니다</span></figcaption>
       </figure>
       <figure>
-        <img src="img/snow.webp" loading="lazy" width="1280" height="720" alt="">
-        <figcaption><b><span class="ko">눈 쌓임</span><span class="en">Snowfall</span></b>
-          <span class="ko">창의 윗변, 아이콘, 작업 표시줄 위에 눈이 소복이 쌓입니다.</span><span class="en">Snow piles up on window tops, icons and the taskbar.</span></figcaption>
+        <img src="img/snow.webp" loading="lazy" width="1280" height="720" alt="" data-fx-alt="4">
+        <figcaption><b data-fx="4">눈 쌓임</b> <span data-note="4">눈이 내려 창과 아이콘 위에 소복이 쌓입니다</span></figcaption>
       </figure>
       <figure>
-        <img src="img/avalanche.webp" loading="lazy" width="1280" height="720" alt="">
-        <figcaption><b><span class="ko">아이콘 눈사태</span><span class="en">Icon Avalanche</span></b>
-          <span class="ko">바탕화면 아이콘이 덜덜 떨리다 하나씩 떨어져 쌓입니다.</span><span class="en">Desktop icons rattle loose and tumble down into a heap.</span></figcaption>
+        <img src="img/avalanche.webp" loading="lazy" width="1280" height="720" alt="" data-fx-alt="5">
+        <figcaption><b data-fx="5">아이콘 눈사태</b> <span data-note="5">바탕화면 아이콘이 흔들리다 와르르 쏟아집니다</span></figcaption>
       </figure>
       <figure>
-        <img src="img/fog.webp" loading="lazy" width="1280" height="720" alt="">
-        <figcaption><b><span class="ko">김서림 낙서</span><span class="en">Foggy Doodles</span></b>
-          <span class="ko">유리에 김이 서리고 손가락이 웃는 얼굴이나 하트를 그립니다.</span><span class="en">The glass mists over and a finger draws smileys and hearts.</span></figcaption>
+        <img src="img/fog.webp" loading="lazy" width="1280" height="720" alt="" data-fx-alt="6">
+        <figcaption><b data-fx="6">김서림 낙서</b> <span data-note="6">유리에 김이 서리고 손가락으로 낙서가 그려집니다</span></figcaption>
       </figure>
       <figure>
-        <img src="img/pixel-janitor.webp" loading="lazy" width="1280" height="720" alt="">
-        <figcaption><b><span class="ko">픽셀 소인국</span><span class="en">Pixel Janitors</span></b>
-          <span class="ko">작은 캐릭터들이 커서를 닦고, 아이콘 먼지를 쓸고, 창 위에서 낚시합니다.</span><span class="en">Tiny characters polish your cursor, sweep icons and fish from window tops.</span></figcaption>
+        <img src="img/pixel-janitor.webp" loading="lazy" width="1280" height="720" alt="" data-fx-alt="12">
+        <figcaption><b data-fx="12">픽셀 소인국</b> <span data-note="12">작은 캐릭터들이 청소하고 춤추고 쇼를 펼칩니다</span></figcaption>
       </figure>
     </div>
 
     <ul class="more">
-      <li><b><span class="ko">초록 폐허</span><span class="en">Overgrown</span></b>
-        <span class="ko">덩굴과 꽃이 창을 타고 자라 화면을 뒤덮었다가, 센 바람에 모두 날아갑니다.</span><span class="en">Vines and flowers climb your windows, then one gust blows it all away.</span></li>
-      <li><b><span class="ko">개미의 이사</span><span class="en">Ant Movers</span></b>
-        <span class="ko">개미들이 화면의 글자와 아이콘을 들고 갔다가 제자리에 돌려놓습니다.</span><span class="en">Ants carry off words and icons piece by piece, then put every one back.</span></li>
-      <li><b><span class="ko">모래시계</span><span class="en">Hourglass</span></b>
-        <span class="ko">화면이 모래알로 부서져 흘러내리고, 뒤집히면 원래 그림으로 다시 쌓입니다.</span><span class="en">The screen crumbles into sand, flips over and pours back into place.</span></li>
-      <li><b><span class="ko">정전의 밤</span><span class="en">Blackout Night</span></b>
-        <span class="ko">창은 불 켜진 건물이, 작업 표시줄은 밤거리가 되고 손전등이 화면을 비춥니다.</span><span class="en">Windows become lit buildings, the taskbar a night street, and a flashlight searches.</span></li>
-      <li><b><span class="ko">종이 화면</span><span class="en">Paper Screen</span></b>
-        <span class="ko">화면이 종이 한 장이 되어 종이비행기나 종이배로 접혔다가 펴집니다.</span><span class="en">The screen becomes paper, folds into a plane or a boat, then unfolds.</span></li>
+      <li><b data-fx="7">초록 폐허</b> <span data-note="7">덩굴과 꽃이 창을 타고 자라 화면을 뒤덮었다가 바람에 날아갑니다</span></li>
+      <li><b data-fx="8">개미의 이사</b> <span data-note="8">개미들이 화면의 글자를 하나씩 들고 갔다가 제자리에 돌려놓습니다</span></li>
+      <li><b data-fx="9">모래시계</b> <span data-note="9">화면이 모래알로 흘러내리고, 뒤집히면 다시 쌓여 그림이 됩니다</span></li>
+      <li><b data-fx="10">정전의 밤</b> <span data-note="10">정전이 되자 창들이 밤의 도시가 되고, 손전등이 화면을 비춥니다</span></li>
+      <li><b data-fx="11">종이 화면</b> <span data-note="11">화면이 종이가 되어 접히고, 날거나 떠다니다가 다시 펴집니다</span></li>
     </ul>
 
     <figure class="cast">
-      <img src="img/cast.webp" loading="lazy" width="960" height="220" alt="픽셀 소인국의 다섯 캐릭터: 청소부, 고양이, 기사, 드론, 우주비행사">
-      <figcaption><span class="ko">청소부, 고양이, 기사, 드론, 우주비행사. 서로 만나면 춤추고 마술쇼도 합니다.</span><span class="en">A janitor, a cat, a knight, a drone and an astronaut. When they meet, they dance and put on magic shows.</span></figcaption>
+      <img src="img/cast.webp" loading="lazy" width="960" height="220" alt="">
+      <figcaption data-t="cast">청소부, 고양이, 기사, 드론, 우주비행사. 서로 만나면 춤추고 마술쇼도 합니다.</figcaption>
     </figure>
   </section>
 
   <section id="how" class="block split">
     <div>
-      <h2><span class="ko">설치하면 알아서 기다립니다</span><span class="en">Install it and it waits on its own</span></h2>
+      <h2 data-t="how_h">설치하면 알아서 기다립니다</h2>
       <ol class="steps">
-        <li><span class="ko">Windows와 함께 시작해 알림 영역에서 조용히 대기</span><span class="en">Starts with Windows and waits in the notification area</span></li>
-        <li><span class="ko">정한 시간(1–30분) 동안 입력이 없으면 자동 재생</span><span class="en">Plays after the idle time you pick (1–30 min)</span></li>
-        <li><span class="ko">마우스를 움직이거나 키를 누르면 바로 종료</span><span class="en">Move the mouse or press a key to stop</span></li>
+        <li data-t="step1">Windows와 함께 시작해 알림 영역에서 조용히 대기</li>
+        <li data-t="step2">정한 시간(1–30분) 동안 입력이 없으면 자동 재생</li>
+        <li data-t="step3">마우스를 움직이거나 키를 누르면 바로 종료</li>
       </ol>
       <ul class="facts">
-        <li><span class="ko">모든 모니터에서 동시에 재생</span><span class="en">Plays on every monitor</span></li>
-        <li><span class="ko">현재 화면 대신 샘플 화면도 선택 가능</span><span class="en">Use a sample desktop instead of your screen</span></li>
-        <li><span class="ko">한국어, English, 日本語 등 9개 언어</span><span class="en">9 languages, including Korean and Japanese</span></li>
+        <li data-t="fact1">모든 모니터에서 동시에 재생</li>
+        <li data-t="fact2">현재 화면 대신 샘플 화면도 선택 가능</li>
+        <li data-t="fact3">한국어, English, 日本語 등 9개 언어</li>
       </ul>
     </div>
     <figure class="window">
-      <img class="ko" src="img/settings-ko.webp" loading="lazy" width="1084" height="648" alt="Screen Oddity 설정 창">
-      <img class="en" src="img/settings-en.webp" loading="lazy" width="1084" height="648" alt="Screen Oddity settings window">
+      <img id="settings-shot" src="img/settings-ko.webp" loading="lazy" width="1084" height="648" alt="Screen Oddity">
     </figure>
   </section>
 
   <section class="block privacy">
-    <h2><span class="ko">캡처한 화면은 어디에도 가지 않습니다</span><span class="en">Your screen never leaves your PC</span></h2>
+    <h2 data-t="privacy_h">캡처한 화면은 어디에도 가지 않습니다</h2>
     <div class="cols">
-      <p><b><span class="ko">메모리에서만</span><span class="en">Memory only</span></b>
-        <span class="ko">화면 이미지는 재생하는 동안 메모리에만 있고, 끝나면 버립니다. 파일로 저장하지 않습니다.</span>
-        <span class="en">The screen image lives in memory while the effect plays and is thrown away after. It is never written to disk.</span></p>
-      <p><b><span class="ko">전송 없음</span><span class="en">Nothing sent</span></b>
-        <span class="ko">사용 통계나 광고 식별자를 모으지 않고, Store 라이선스 확인 외에는 인터넷에 연결하지 않습니다.</span>
-        <span class="en">No analytics, no ad IDs. Apart from the Store license check, it makes no internet connections.</span></p>
-      <p><b><span class="ko">내용은 읽지 않음</span><span class="en">Content stays unread</span></b>
-        <span class="ko">창 위치와 크기만 보고 효과를 배치합니다. 창 제목, 글자, 파일 내용은 읽지 않습니다.</span>
-        <span class="en">It only looks at window positions and sizes to stage effects. Titles, text and files are not read.</span></p>
+      <p><b data-t="p1_t">메모리에서만</b> <span data-t="p1">화면 이미지는 재생하는 동안 메모리에만 있고, 끝나면 버립니다. 파일로 저장하지 않습니다.</span></p>
+      <p><b data-t="p2_t">전송 없음</b> <span data-t="p2">사용 통계나 광고 식별자를 모으지 않고, Store 라이선스 확인 외에는 인터넷에 연결하지 않습니다.</span></p>
+      <p><b data-t="p3_t">내용은 읽지 않음</b> <span data-t="p3">창 위치와 크기만 보고 효과를 배치합니다. 창 제목, 글자, 파일 내용은 읽지 않습니다.</span></p>
     </div>
-    <a class="link" href="privacy.html"><span class="ko">개인정보 처리방침 전문</span><span class="en">Full privacy policy</span> →</a>
+    <a class="link" href="privacy.html"><span data-t="privacy_link">개인정보 처리방침 전문</span> →</a>
   </section>
 
   <section id="price" class="block price">
-    <h2><span class="ko">7일 무료, 한 번 구매로 끝</span><span class="en">7 days free, then buy once</span></h2>
-    <p class="sub"><span class="ko">체험 기간에도 모든 효과를 그대로 쓸 수 있습니다. 구독이나 추가 결제는 없습니다.</span><span class="en">Every effect works during the trial. No subscription, no extra payments.</span></p>
-    <a class="button primary" href="https://apps.microsoft.com/detail/9NXHNC1T0S8J" rel="noopener">
-      <span class="ko">Microsoft Store에서 받기</span><span class="en">Get it from Microsoft Store</span>
-    </a>
+    <h2 data-t="price_h">7일 무료, 한 번 구매로 끝</h2>
+    <p class="sub" data-t="price_sub">체험 기간에도 모든 효과를 그대로 쓸 수 있습니다. 구독이나 추가 결제는 없습니다.</p>
+    <a class="button primary" href="https://apps.microsoft.com/detail/9NXHNC1T0S8J" rel="noopener" data-t="cta">Microsoft Store에서 받기</a>
   </section>
 
   <section class="block apps">
-    <h2><span class="ko">같은 개발자의 다른 앱</span><span class="en">More from this developer</span></h2>
+    <h2 data-t="apps_h">같은 개발자의 다른 앱</h2>
     <div class="app-list">
       <a href="https://apps.microsoft.com/detail/9MXQ08RF22K8" rel="noopener">
         <img src="img/air-calendar.png" width="48" height="48" alt="">
-        <span><b>Air Calendar</b><span class="ko">바탕화면 달력·위젯</span><span class="en">Desktop calendar and widgets</span></span>
+        <span><b>Air Calendar</b><span data-app="0">바탕화면 달력·위젯</span></span>
       </a>
       <a href="https://apps.microsoft.com/detail/9N560J0PX283" rel="noopener">
         <img src="img/screen-pet.png" width="48" height="48" alt="">
-        <span><b>Screen Pet</b><span class="ko">바탕화면을 돌아다니는 픽셀 펫</span><span class="en">A pixel pet that roams your desktop</span></span>
+        <span><b>Screen Pet</b><span data-app="1">바탕화면을 돌아다니는 픽셀 펫</span></span>
       </a>
       <a href="https://apps.microsoft.com/detail/9NJWJKKV7HK5" rel="noopener">
         <img src="img/loop-mixer.png" width="48" height="48" alt="">
-        <span><b>Loop Mixer</b><span class="ko">60초 만에 만드는 루프 음악</span><span class="en">Loop music in 60 seconds</span></span>
+        <span><b>Loop Mixer</b><span data-app="2">60초 만에 만드는 루프 음악</span></span>
       </a>
     </div>
   </section>
@@ -195,17 +166,10 @@
 
 <footer>
   <span>© 2026 Screen Oddity</span>
-  <a href="privacy.html"><span class="ko">개인정보 처리방침</span><span class="en">Privacy</span></a>
-  <a href="https://github.com/Namer-kimhyojin/screen-oddity/issues"><span class="ko">문의·버그 신고</span><span class="en">Support</span></a>
+  <a href="privacy.html" data-t="footer_privacy">개인정보 처리방침</a>
+  <a href="https://github.com/Namer-kimhyojin/screen-oddity/issues" data-t="footer_support">문의·버그 신고</a>
 </footer>
 
-<script>
-  document.querySelector('.lang').addEventListener('click', function () {
-    var next = document.documentElement.dataset.lang === 'ko' ? 'en' : 'ko';
-    document.documentElement.dataset.lang = next;
-    document.documentElement.lang = next;
-    localStorage.setItem('lang', next);
-  });
-</script>
+<script src="lang.js"></script>
 </body>
 </html>
